@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="display_wake_category_title">Display &amp; wake</string>
+    <string name="dt2w_title">Tap to wake</string>
+    <string name="dt2w_summary">Double-tap anywhere on the screen to wake device</string>
+    <string name="proximity_wake_check_title">Prevent accidental wake-up</string>
+    <string name="proximity_wake_check_summary">Check the proximity sensor prior to waking up screen</string>
+</resources>

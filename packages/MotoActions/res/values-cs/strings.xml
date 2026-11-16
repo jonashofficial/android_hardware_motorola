@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="display_wake_category_title">Obrazovka a probuzení</string>
+    <string name="dt2w_title">Probudit poklepáním</string>
+    <string name="dt2w_summary">Dvojitým poklepáním na zhasnutou obrazovku probudíte telefon</string>
+    <string name="proximity_wake_check_title">Zabránit nechtěnému probuzení</string>
+    <string name="proximity_wake_check_summary">Před probuzením obrazovky zkontrolovat senzor přiblížení</string>
+</resources>

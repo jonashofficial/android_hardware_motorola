@@ -10,8 +10,13 @@ import android.content.Context
 import android.hardware.display.AmbientDisplayConfiguration
 import android.os.UserHandle
 import android.provider.Settings
+import lineageos.providers.LineageSettings
 
 object MotoActionsSettings {
+
+    const val DOUBLE_TAP_TO_WAKE_KEY = "double_tap_to_wake"
+    const val PROXIMITY_ON_WAKE_KEY = "proximity_on_wake"
+    const val CAMERA_GESTURE_KEY = "camera_gesture"
 
     const val GESTURE_CHOP_CHOP_KEY = "gesture_chop_chop"
     const val GESTURE_IR_SILENCER_KEY = "gesture_ir_silencer"
@@ -23,6 +28,50 @@ object MotoActionsSettings {
 
     const val DOZE_ENABLE = "doze_enable"
     const val ALWAYS_ON_DISPLAY = "always_on_display"
+
+    fun isDoubleTapToWakeEnabled(context: Context): Boolean =
+        Settings.Secure.getInt(
+            context.contentResolver,
+            Settings.Secure.DOUBLE_TAP_TO_WAKE,
+            0,
+        ) != 0
+
+    fun enableDoubleTapToWake(context: Context, enable: Boolean): Boolean =
+        Settings.Secure.putInt(
+            context.contentResolver,
+            Settings.Secure.DOUBLE_TAP_TO_WAKE,
+            if (enable) 1 else 0,
+        )
+
+    fun isProximityOnWakeEnabled(context: Context): Boolean =
+        LineageSettings.System.getIntForUser(
+            context.contentResolver,
+            LineageSettings.System.PROXIMITY_ON_WAKE,
+            1,
+            UserHandle.USER_CURRENT,
+        ) != 0
+
+    fun enableProximityOnWake(context: Context, enable: Boolean): Boolean =
+        LineageSettings.System.putIntForUser(
+            context.contentResolver,
+            LineageSettings.System.PROXIMITY_ON_WAKE,
+            if (enable) 1 else 0,
+            UserHandle.USER_CURRENT,
+        )
+
+    fun isCameraGestureEnabled(context: Context): Boolean =
+        Settings.Secure.getInt(
+            context.contentResolver,
+            Settings.Secure.CAMERA_GESTURE_DISABLED,
+            0,
+        ) == 0
+
+    fun enableCameraGesture(context: Context, enable: Boolean): Boolean =
+        Settings.Secure.putInt(
+            context.contentResolver,
+            Settings.Secure.CAMERA_GESTURE_DISABLED,
+            if (enable) 0 else 1,
+        )
 
     fun isAlwaysOnEnabled(context: Context): Boolean =
         Settings.Secure.getIntForUser(

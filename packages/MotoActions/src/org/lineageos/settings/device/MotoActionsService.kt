@@ -29,22 +29,23 @@ class MotoActionsService : Service() {
 
     private val updatedStateNotifiers = mutableListOf<UpdatedStateNotifier>()
 
+    private val prefListener = OnSharedPreferenceChangeListener { _, key ->
+        when (key) {
+            MotoActionsSettings.GESTURE_CHOP_CHOP_KEY,
+            MotoActionsSettings.GESTURE_IR_WAKEUP_KEY,
+            MotoActionsSettings.GESTURE_PICK_UP_KEY,
+            MotoActionsSettings.GESTURE_POCKET_KEY,
+            MotoActionsSettings.GESTURE_IR_SILENCER_KEY,
+            MotoActionsSettings.GESTURE_FLIP_TO_MUTE_KEY,
+            MotoActionsSettings.GESTURE_LIFT_TO_SILENCE_KEY -> updateState()
+        }
+    }
+
     override fun onCreate() {
         Log.d(TAG, "Starting")
 
         val sharedPrefs: SharedPreferences =
             PreferenceManager.getDefaultSharedPreferences(this).apply {
-                val prefListener = OnSharedPreferenceChangeListener { _, key ->
-                    when (key) {
-                        MotoActionsSettings.GESTURE_CHOP_CHOP_KEY,
-                        MotoActionsSettings.GESTURE_IR_WAKEUP_KEY,
-                        MotoActionsSettings.GESTURE_PICK_UP_KEY,
-                        MotoActionsSettings.GESTURE_POCKET_KEY,
-                        MotoActionsSettings.GESTURE_IR_SILENCER_KEY,
-                        MotoActionsSettings.GESTURE_FLIP_TO_MUTE_KEY,
-                        MotoActionsSettings.GESTURE_LIFT_TO_SILENCE_KEY -> updateState()
-                    }
-                }
                 registerOnSharedPreferenceChangeListener(prefListener)
             }
         val sensorHelper = SensorHelper(this)
