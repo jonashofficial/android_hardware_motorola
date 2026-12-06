@@ -57,10 +57,10 @@
                 android:value="com.android.settings.category.ia.homepage" />
             <meta-data
                 android:name="com.android.settings.group_key"
-                android:value="top_level_lab_category" />
+                android:value="top_level_personalize_category" />
             <meta-data
                 android:name="com.android.settings.order"
-                android:value="-5" />
+                android:value="50" />
             <meta-data
                 android:name="com.android.settings.keyhint"
                 android:value="top_level_moto_actions" />
